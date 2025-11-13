@@ -2,18 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Contact;
-use Illuminate\Http\Request;
 use App\Http\Requests\ContactRequest;
+use App\Models\Contact;
+use App\Services\ContactService;
+use Illuminate\Http\Request;
 
 class ContactController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    protected $contactService;
+
+    public function __construct(ContactService $contactService)
     {
-        //
+        $this->contactService = $contactService;
     }
 
     /**
@@ -29,7 +29,8 @@ class ContactController extends Controller
      */
     public function store(ContactRequest $request)
     {
-        $contact = Contact::create([
+    
+        $contact = $this->contactService->create([
             'company_name' => $request->company_name,
             'phone' => $request->phone,
             'email' => $request->email,

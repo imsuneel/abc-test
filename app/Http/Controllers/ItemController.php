@@ -2,12 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Item;
 use Illuminate\Http\Request;
 use App\Http\Requests\ItemRequest;
+use App\Services\ItemService;
+use App\Models\Item;
 
 class ItemController extends Controller
 {
+    protected $itemService;
+    public function __construct(ItemService $itemService)
+    {
+        $this->itemService = $itemService;
+    }
     /**
      * Display a listing of the resource.
      */
@@ -30,7 +36,8 @@ class ItemController extends Controller
     public function store(ItemRequest $request)
     {
 
-        $item = Item::create([
+
+        $item = $this->itemService->create([
             'name' => $request->name,
             'description' => $request->description ?? null,
             'price' => $request->price,

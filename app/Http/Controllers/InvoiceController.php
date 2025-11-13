@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\InvoiceCreated;
+use App\Http\Requests\InvoiceRequest;
 use App\Models\Invoice;
 use Illuminate\Http\Request;
-use App\Http\Requests\InvoiceRequest;
 
 class InvoiceController extends Controller
 {
@@ -52,6 +53,8 @@ class InvoiceController extends Controller
 
         $invoice->total_amount = $totalAmount;
         $invoice->save();
+
+        event(new InvoiceCreated($invoice));
 
         return response()->json(['message' => 'Invoice created successfully', 'invoice_id' => $invoice->id], 201);
     }
